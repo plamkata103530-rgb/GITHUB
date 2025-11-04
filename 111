@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeLearn</title>
+    <style>
+        /* Основни стилове */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Навигация */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .btn-danger {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-sm {
+            padding: 0.3rem 0.8rem;
+            font-size: 0.85rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* Херо секция */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Секции */
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Карти с курсове */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .course-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+        }
+        
+        .course-content {
+            padding: 1.5rem;
+        }
+        
+        .course-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .course-content p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #888;
+            font-size: 0.85rem;
+        }
+        
+        /* Категории */
+        .categories {
+            background-color: var(--light);
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .category-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .category-card:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .category-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .category-card:hover i {
+            color: white;
+        }
+        
+        /* Как работи секция */
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 1.5rem;
+            margin: 1rem;
+        }
+        
+        .step-number {
+            background: var(--secondary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        /* Модални прозорци */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-lg {
+            max-width: 1000px;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 съотношение */
+            height: 0;
+            margin-bottom: 1.5rem;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+        }
+        
+        /* Администраторски панел */
+        .admin-panel {
+            background-color: var(--light);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+        
+        .admin-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .user-list {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .user-item:last-child {
+            border-bottom: none;
+        }
+        
+        .user-info {
+            flex-grow: 1;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        /* Форми */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        /* Съобщения */
+        .message {
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .message-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .message-warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        /* Скала с уроци */
+        .lessons-container {
+            margin-top: 2rem;
+        }
+        
+        .lessons-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .lesson-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .lesson-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .lesson-item.completed {
+            border-left-color: var(--success);
+            background-color: #f8fff9;
+        }
+        
+        .lesson-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .lesson-duration {
+            color: #666;
+            font-size: 0.85rem;
+        }
+        
+        /* Тестове */
+        .test-container {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .question {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .option input {
+            margin: 0;
+        }
+        
+        .test-result {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .result-score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .result-message {
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Футър */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Адаптивен дизайн */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .steps {
+                flex-direction: column;
+            }
+            
+            .admin-controls {
+                flex-direction: column;
+            }
+            
+            .user-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .user-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+            
+            .lessons-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Code<span>Learn</span></a>
+                <ul class="nav-links">
+                    <li><a href="#">Начало</a></li>
+                    <li><a href="#">Курсове</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <a href="#" class="btn btn-outline" id="loginBtn">Вход</a>
+                    <a href="#" class="btn btn-primary" id="registerBtn">Регистрация</a>
+                    <a href="#" class="btn btn-danger" id="adminBtn" style="display:none;">Админ Панел</a>
+                    <a href="#" class="btn btn-outline" id="logoutBtn" style="display:none;">Изход</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Херо секция -->
+    <section class="hero">
+        <div class="container">
+            <h2>ВСЕКИ МЕСЕЦ ЩЕ ИМА НОВ УРОК</h2>
+            <h1>Научи компютърно моделиране и информатика</h1>
+            <p>Интерактивни уроци, практически задачи и проекти за всички нива - от начинаещи до напреднали</p>
+        </div>
+    </section>
+
+    <!-- Популярни курсове -->
+    <section class="popular-courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>Популярни курсове</h2>
+                <p>Изберете от нашата колекция от курсове по компютърно моделиране и информатика</p>
+            </div>
+            <div id="loginMessage" class="message message-warning" style="display: none;">
+                Моля, влезте в профила си, за да имате достъп до видео уроците.
+            </div>
+            <div class="courses-grid">
+                <div class="course-card" data-course="python">
+                    <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1526379879527-8559ecfcaec0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80')">
+                        Python
+                    </div>
+                    <div class="course-content">
+                        <h3>Въведение в Python</h3>
+                        <p>Научи основите на програмирането с Python - идеален език за начинаещи.</p>
+                        <div class="course-meta">
+                            <span>20 урока</span>
+                            <span>Начинаещ</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card" data-course="blender">
+                    <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1611262588024-d12430b98920?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80')">
+                        3D Моделиране
+                    </div>
+                    <div class="course-content">
+                        <h3>3D Моделиране с Blender</h3>
+                        <p>Създавайте 3D модели, анимации и визуализации с безплатния софтуер Blender.</p>
+                        <div class="course-meta">
+                            <span>15 урока</span>
+                            <span>Средно ниво</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card" data-course="data-analysis">
+                    <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80')">
+                        Анализ на данни
+                    </div>
+                    <div class="course-content">
+                        <h3>Анализ на данни с Pandas</h3>
+                        <p>Научи се да обработваш и анализираш данни с библиотеката Pandas в Python.</p>
+                        <div class="course-meta">
+                            <span>18 урока</span>
+                            <span>Средно ниво</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card" data-course="html">
+                    <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80')">
+                        HTML & CSS
+                    </div>
+                    <div class="course-content">
+                        <h3>Уеб дизайн с HTML и CSS</h3>
+                        <p>Научи се да създаваш модерни уеб страници с HTML и CSS.</p>
+                        <div class="course-meta">
+                            <span>25 урока</span>
+                            <span>Начинаещ</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Нови курсове -->
+                <div class="course-card" data-course="javascript">
+                    <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80')">
+                        JavaScript
+                    </div>
+                    <div class="course-content">
+                        <h3>JavaScript за уеб разработка</h3>
+                        <p>Научи се да създаваш интерактивни уеб приложения с JavaScript.</p>
+                        <div class="course-meta">
+                            <span>22 урока</span>
+                            <span>Средно ниво</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card" data-course="sql">
+                    <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1546146830-2cca9512c68e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80')">
+                        Бази данни
+                    </div>
+                    <div class="course-content">
+                        <h3>SQL и бази данни</h3>
+                        <p>Научи се да работиш с релационни бази данни и SQL заявки.</p>
+                        <div class="course-meta">
+                            <span>16 урока</span>
+                            <span>Начинаещ</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card" data-course="react">
+                    <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80')">
+                        React
+                    </div>
+                    <div class="course-content">
+                        <h3>React за напреднали</h3>
+                        <p>Създавай модерни уеб приложения с React библиотеката.</p>
+                        <div class="course-meta">
+                            <span>20 урока</span>
+                            <span>Напреднало</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card" data-course="git">
+                    <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80')">
+                        Git
+                    </div>
+                    <div class="course-content">
+                        <h3>Git и контрол на версиите</h3>
+                        <p>Научи се да управляваш кода си ефективно с Git и GitHub.</p>
+                        <div class="course-meta">
+                            <span>12 урока</span>
+                            <span>Начинаещ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Администраторски панел -->
+    <section id="adminSection" style="display: none;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Администраторски панел</h2>
+                <p>Управление на потребители</p>
+            </div>
+            <div class="admin-panel" id="adminPanel">
+                <div class="admin-controls">
+                    <button class="btn btn-primary" id="addUserBtn">Добави потребител</button>
+                    <button class="btn btn-danger" id="clearDataBtn">Изчисти всички данни</button>
+                </div>
+                
+                <div class="user-list">
+                    <h3>Потребители</h3>
+                    <div id="usersList">
+                        <!-- Потребителите ще се показват тук -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Категории -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Категории</h2>
+                <p>Разгледайте нашите основни области на обучение</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <i>💻</i>
+                    <h3>Програмиране</h3>
+                    <p>Python, Java, C++, JavaScript и други</p>
+                </div>
+                <div class="category-card">
+                    <i>📊</i>
+                    <h3>Анализ на данни</h3>
+                    <p>Статистика, визуализация, машинно обучение</p>
+                </div>
+                <div class="category-card">
+                    <i>🎨</i>
+                    <h3>Компютърна графика</h3>
+                    <p>3D моделиране, анимация, дизайн</p>
+                </div>
+                <div class="category-card">
+                    <i>🌐</i>
+                    <h3>Уеб разработка</h3>
+                    <p>HTML, CSS, JavaScript, React, Node.js</p>
+                </div>
+                <div class="category-card">
+                    <i>🗄️</i>
+                    <h3>Бази данни</h3>
+                    <p>SQL, NoSQL, MongoDB, PostgreSQL</p>
+                </div>
+                <div class="category-card">
+                    <i>🔧</i>
+                    <h3>Инструменти</h3>
+                    <p>Git, Docker, командни линии, IDE</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как работи -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>Как работи CodeLearn?</h2>
+                <p>Прости стъпки към успеха в компютърното моделиране и информатиката</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Създайте профил</h3>
+                    <p>Регистрирайте се, за да имате достъп до всички курсове и ресурси.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Изберете курс</h3>
+                    <p>Намерете курса, който отговаря на вашите интереси и ниво на знания.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Учете се активно</h3>
+                    <p>Следвайте уроците, решавайте задачите и участвайте в дискусиите.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Получете сертификат</h3>
+                    <p>След успешно завършване на курса, получете сертификат за вашите умения.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футър -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CodeLearn</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">За нас</a></li>
+                        <li><a href="#">Контакти</a></li>
+                        <li><a href="#">Политика за поверителност</a></li>
+                        <li><a href="#">Условия за ползване</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Курсове</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Програмиране</a></li>
+                        <li><a href="#">Анализ на данни</a></li>
+                        <li><a href="#">Компютърна графика</a></li>
+                        <li><a href="#">Уеб разработка</a></li>
+                        <li><a href="#">Бази данни</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ресурси</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Блог</a></li>
+                        <li><a href="#">Форум</a></li>
+                        <li><a href="#">Документация</a></li>
+                        <li><a href="#">Често задавани въпроси</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Свържете се с нас</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 CodeLearn. Всички права запазени.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модален прозорец за видео урок -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeVideoModal">&times;</span>
+            <h2 id="videoTitle">Заглавие на видео урока</h2>
+            <div class="video-container">
+                <iframe id="videoPlayer" width="560" height="315" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div id="videoDescription">
+                Описание на видео урока ще се появи тук.
+            </div>
+            <div class="test-container" id="lessonTest" style="display: none;">
+                <h3>Тест към урока</h3>
+                <div id="testQuestions">
+                    <!-- Въпросите ще се показват тук -->
+                </div>
+                <button class="btn btn-primary" id="submitTest">Предай теста</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модален прозорец за скала с уроци -->
+    <div id="lessonsModal" class="modal">
+        <div class="modal-content modal-lg">
+            <span class="close-btn" id="closeLessonsModal">&times;</span>
+            <h2 id="courseTitle">Уроци за курса</h2>
+            <div class="lessons-container">
+                <div class="lessons-list" id="lessonsList">
+                    <!-- Уроците ще се показват тук -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модален прозорец за вход -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeLoginModal">&times;</span>
+            <h2>Вход в системата</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername">Потребителско име:</label>
+                    <input type="text" id="loginUsername" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Парола:</label>
+                    <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Вход</button>
+            </form>
+            <p style="margin-top: 1rem;">
+                Нямате акаунт? <a href="#" id="showRegisterForm">Регистрирайте се</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Модален прозорец за регистрация -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeRegisterModal">&times;</span>
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerUsername">Потребителско име:</label>
+                    <input type="text" id="registerUsername" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Имейл:</label>
+                    <input type="email" id="registerEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Парола:</label>
+                    <input type="password" id="registerPassword" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerRole">Роля:</label>
+                    <select id="registerRole" class="form-control">
+                        <option value="user">Потребител</option>
+                        <option value="admin">Администратор</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Регистрация</button>
+            </form>
+            <p style="margin-top: 1rem;">
+                Вече имате акаунт? <a href="#" id="showLoginForm">Влезте в системата</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Модален прозорец за добавяне на потребител -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeAddUserModal">&times;</span>
+            <h2>Добавяне на потребител</h2>
+            <form id="addUserForm">
+                <div class="form-group">
+                    <label for="newUsername">Потребителско име:</label>
+                    <input type="text" id="newUsername" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="newEmail">Имейл:</label>
+                    <input type="email" id="newEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">Парола:</label>
+                    <input type="password" id="newPassword" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="newRole">Роля:</label>
+                    <select id="newRole" class="form-control">
+                        <option value="user">Потребител</option>
+                        <option value="admin">Администратор</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Добави потребител</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модален прозорец за редактиране на потребител -->
+    <div id="editUserModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeEditUserModal">&times;</span>
+            <h2>Редактиране на потребител</h2>
+            <form id="editUserForm">
+                <input type="hidden" id="editUsername" value="">
+                <div class="form-group">
+                    <label for="editEmail">Имейл:</label>
+                    <input type="email" id="editEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPassword">Парола (оставете празно, за да запазите текущата):</label>
+                    <input type="password" id="editPassword" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="editRole">Роля:</label>
+                    <select id="editRole" class="form-control">
+                        <option value="user">Потребител</option>
+                        <option value="admin">Администратор</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Запази промените</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Данни за приложението
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('codelearn_users')) || [];
+        
+        // Добавяне на главен администраторски акаунт, ако не съществува
+        if (users.length === 0) {
+            users.push({
+                username: 'admin',
+                email: 'admin@codelearn.bg',
+                password: 'admin123',
+                role: 'admin'
+            });
+        }
+        
+        let courses = JSON.parse(localStorage.getItem('codelearn_courses')) || [
+            {
+                id: 'python',
+                title: 'Въведение в Python',
+                description: 'Научи основите на програмирането с Python - идеален език за начинаещи.',
+                lessons: 20,
+                level: 'Начинаещ',
+                lessonsList: [
+                    {
+                        id: 1,
+                        title: 'Урок 1: Въведение в Python',
+                        videoUrl: 'https://www.youtube.com/embed/Y8Tko2YC5hA',
+                        videoTitle: 'Урок 1: Въведение в Python',
+                        videoDescription: 'В този урок ще се запознаете с основите на езика Python, инсталирането му и първите програмни конструкции.',
+                        test: [
+                            {
+                                question: 'Какво е Python?',
+                                options: [
+                                    'Език за програмиране',
+                                    'Операционна система',
+                                    'База данни',
+                                    'Графичен софтуер'
+                                ],
+                                correctAnswer: 0
+                            },
+                            {
+                                question: 'Кой от следните е правилен начин за дефиниране на променлива в Python?',
+                                options: [
+                                    'var x = 5',
+                                    'x = 5',
+                                    'int x = 5',
+                                    'variable x = 5'
+                                ],
+                                correctAnswer: 1
+                            },
+                            {
+                                question: 'Какво ще върне len("Python")?',
+                                options: [
+                                    '5',
+                                    '6',
+                                    '7',
+                                    'Грешка'
+                                ],
+                                correctAnswer: 1
+                            }
+                        ]
+                    },
+                    {
+                        id: 2,
+                        title: 'Урок 2: Променливи и типове данни',
+                        videoUrl: 'https://www.youtube.com/embed/kWtMgH7Inn4',
+                        videoTitle: 'Урок 2: Променливи и типове данни в Python',
+                        videoDescription: 'В този урок ще научите за променливите и основните типове данни в Python.',
+                        test: [
+                            {
+                                question: 'Кой от следните е числов тип данни в Python?',
+                                options: [
+                                    'str',
+                                    'int',
+                                    'list',
+                                    'dict'
+                                ],
+                                correctAnswer: 1
+                            },
+                            {
+                                question: 'Как се дефинира низ в Python?',
+                                options: [
+                                    '{"text"}',
+                                    '"text"',
+                                    '(text)',
+                                    '[text]'
+                                ],
+                                correctAnswer: 1
+                            }
+                        ]
+                    },
+                    {
+                        id: 3,
+                        title: 'Урок 3: Условни оператори',
+                        videoUrl: 'https://www.youtube.com/embed/fOZJq6dS_0w',
+                        videoTitle: 'Урок 3: Условни оператори в Python',
+                        videoDescription: 'В този урок ще научите как да използвате условни оператори (if, elif, else) в Python.',
+                        test: [
+                            {
+                                question: 'Кой от следните е условен оператор в Python?',
+                                options: [
+                                    'if',
+                                    'for',
+                                    'while',
+                                    'def'
+                                ],
+                                correctAnswer: 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'blender',
+                title: '3D Моделиране с Blender',
+                description: 'Създавайте 3D модели, анимации и визуализации с безплатния софтуер Blender.',
+                lessons: 15,
+                level: 'Средно ниво',
+                lessonsList: [
+                    {
+                        id: 1,
+                        title: 'Урок 1: Запознаване с Blender интерфейс',
+                        videoUrl: 'https://www.youtube.com/embed/TPrnSACiTJ4',
+                        videoTitle: 'Урок 1: Запознаване с Blender интерфейс',
+                        videoDescription: 'В този урок ще се запознаете с интерфейса на Blender и основните инструменти за 3D моделиране.',
+                        test: [
+                            {
+                                question: 'Какво е Blender?',
+                                options: [
+                                    'Текстови редактор',
+                                    '3D софтуер за моделиране и анимация',
+                                    'Музикален софтуер',
+                                    'Софтуер за анализ на данни'
+                                ],
+                                correctAnswer: 1
+                            }
+                        ]
+                    },
+                    {
+                        id: 2,
+                        title: 'Урок 2: Основни геометрични форми',
+                        videoUrl: 'https://www.youtube.com/embed/0j_0J-0J_0M',
+                        videoTitle: 'Урок 2: Основни геометрични форми в Blender',
+                        videoDescription: 'В този урок ще научите как да създавате и манипулирате основни геометрични форми в Blender.',
+                        test: [
+                            {
+                                question: 'Коя от следните е основна геометрична форма в Blender?',
+                                options: [
+                                    'Куб',
+                                    'Сфера',
+                                    'Цилиндър',
+                                    'Всички от изброените'
+                                ],
+                                correctAnswer: 3
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'data-analysis',
+                title: 'Анализ на данни с Pandas',
+                description: 'Научи се да обработваш и анализираш данни с библиотеката Pandas в Python.',
+                lessons: 18,
+                level: 'Средно ниво',
+                lessonsList: [
+                    {
+                        id: 1,
+                        title: 'Урок 1: Въведение в Pandas',
+                        videoUrl: 'https://www.youtube.com/embed/vmEHCJofslg',
+                        videoTitle: 'Урок 1: Въведение в Pandas',
+                        videoDescription: 'В този урок ще се запознаете с библиотеката Pandas и основните й структури от данни за анализ.',
+                        test: [
+                            {
+                                question: 'Какво е Pandas?',
+                                options: [
+                                    'Операционна система',
+                                    'Библиотека за анализ на данни в Python',
+                                    'Графичен софтуер',
+                                    'Език за програмиране'
+                                ],
+                                correctAnswer: 1
+                            }
+                        ]
+                    },
+                    {
+                        id: 2,
+                        title: 'Урок 2: DataFrame - основна структура',
+                        videoUrl: 'https://www.youtube.com/embed/0j_0J-0J_0P',
+                        videoTitle: 'Урок 2: DataFrame - основна структура в Pandas',
+                        videoDescription: 'В този урок ще научите за DataFrame - основната структура от данни в Pandas.',
+                        test: [
+                            {
+                                question: 'Какво е DataFrame в Pandas?',
+                                options: [
+                                    'Едномерна структура от данни',
+                                    'Двумерна таблична структура от данни',
+                                    'Тримерна структура от данни',
+                                    'Графично представяне на данни'
+                                ],
+                                correctAnswer: 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'html',
+                title: 'Уеб дизайн с HTML и CSS',
+                description: 'Научи се да създаваш модерни уеб страници с HTML и CSS.',
+                lessons: 25,
+                level: 'Начинаещ',
+                lessonsList: [
+                    {
+                        id: 1,
+                        title: 'Урок 1: Въведение в HTML',
+                        videoUrl: 'https://www.youtube.com/embed/UB1O30fR-EE',
+                        videoTitle: 'Урок 1: Въведение в HTML',
+                        videoDescription: 'В този урок ще се запознаете с основите на HTML и ще създадете първата си уеб страница.',
+                        test: [
+                            {
+                                question: 'Какво означава HTML?',
+                                options: [
+                                    'Hyper Text Markup Language',
+                                    'High Tech Modern Language',
+                                    'Hyper Transfer Markup Language',
+                                    'Home Tool Markup Language'
+                                ],
+                                correctAnswer: 0
+                            },
+                            {
+                                question: 'Кой е основният елемент на всяка HTML страница?',
+                                options: [
+                                    '<body>',
+                                    '<head>',
+                                    '<html>',
+                                    '<div>'
+                                ],
+                                correctAnswer: 2
+                            }
+                        ]
+                    },
+                    {
+                        id: 2,
+                        title: 'Урок 2: Основни HTML тагове',
+                        videoUrl: 'https://www.youtube.com/embed/0j_0J-0J_0S',
+                        videoTitle: 'Урок 2: Основни HTML тагове',
+                        videoDescription: 'В този урок ще научите основните HTML тагове за структуриране на съдържание.',
+                        test: [
+                            {
+                                question: 'Кой таг се използва за параграф в HTML?',
+                                options: [
+                                    '<p>',
+                                    '<para>',
+                                    '<paragraph>',
+                                    '<text>'
+                                ],
+                                correctAnswer: 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'javascript',
+                title: 'JavaScript за уеб разработка',
+                description: 'Научи се да създаваш интерактивни уеб приложения с JavaScript.',
+                lessons: 22,
+                level: 'Средно ниво',
+                lessonsList: [
+                    {
+                        id: 1,
+                        title: 'Урок 1: Въведение в JavaScript',
+                        videoUrl: 'https://www.youtube.com/embed/W6NZfCO5SIk',
+                        videoTitle: 'Урок 1: Въведение в JavaScript',
+                        videoDescription: 'В този урок ще се запознаете с основите на JavaScript и неговата роля в уеб разработката.',
+                        test: [
+                            {
+                                question: 'Какво е JavaScript?',
+                                options: [
+                                    'Език за стилизиране на уеб страници',
+                                    'Език за програмиране за уеб приложения',
+                                    'База данни',
+                                    'Операционна система'
+                                ],
+                                correctAnswer: 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'sql',
+                title: 'SQL и бази данни',
+                description: 'Научи се да работиш с релационни бази данни и SQL заявки.',
+                lessons: 16,
+                level: 'Начинаещ',
+                lessonsList: [
+                    {
+                        id: 1,
+                        title: 'Урок 1: Въведение в базите данни',
+                        videoUrl: 'https://www.youtube.com/embed/7S_tz1z_5bA',
+                        videoTitle: 'Урок 1: Въведение в базите данни',
+                        videoDescription: 'В този урок ще се запознаете с концепцията за бази данни и техните видове.',
+                        test: [
+                            {
+                                question: 'Какво е релационна база данни?',
+                                options: [
+                                    'База данни, която съхранява данни в таблици',
+                                    'База данни, която работи бързо',
+                                    'База данни за интернет',
+                                    'База данни за изображения'
+                                ],
+                                correctAnswer: 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'react',
+                title: 'React за напреднали',
+                description: 'Създавай модерни уеб приложения с React библиотеката.',
+                lessons: 20,
+                level: 'Напреднало',
+                lessonsList: [
+                    {
+                        id: 1,
+                        title: 'Урок 1: Въведение в React',
+                        videoUrl: 'https://www.youtube.com/embed/DLX62G4lc44',
+                        videoTitle: 'Урок 1: Въведение в React',
+                        videoDescription: 'В този урок ще се запознаете с React библиотеката и нейните основни концепции.',
+                        test: [
+                            {
+                                question: 'Какво е React?',
+                                options: [
+                                    'JavaScript библиотека за създаване на потребителски интерфейси',
+                                    'CSS библиотека за стилизиране',
+                                    'База данни',
+                                    'Език за програмиране'
+                                ],
+                                correctAnswer: 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'git',
+                title: 'Git и контрол на версиите',
+                description: 'Научи се да управляваш кода си ефективно с Git и GitHub.',
+                lessons: 12,
+                level: 'Начинаещ',
+                lessonsList: [
+                    {
+                        id: 1,
+                        title: 'Урок 1: Въведение в Git',
+                        videoUrl: 'https://www.youtube.com/embed/USjZcfj8yxE',
+                        videoTitle: 'Урок 1: Въведение в Git',
+                        videoDescription: 'В този урок ще се запознаете с Git и системата за контрол на версиите.',
+                        test: [
+                            {
+                                question: 'Какво е Git?',
+                                options: [
+                                    'Система за контрол на версиите',
+                                    'Език за програмиране',
+                                    'База данни',
+                                    'Текстови редактор'
+                                ],
+                                correctAnswer: 0
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // Инициализация на приложението
+        document.addEventListener('DOMContentLoaded', function() {
+            // Запазване на първоначалните данни в localStorage
+            saveData();
+            
+            // Проверка за текущ потребител
+            const savedUser = localStorage.getItem('codelearn_currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUI();
+            }
+            
+            // Добавяне на събития за модални прозорци
+            setupModalEvents();
+            
+            // Добавяне на събития за курсове
+            setupCourseEvents();
+            
+            // Добавяне на събития за форми
+            setupFormEvents();
+            
+            // Добавяне на събития за администраторски панел
+            setupAdminEvents();
+            
+            // Показване на съобщение, ако потребителят не е влязъл
+            if (!currentUser) {
+                document.getElementById('loginMessage').style.display = 'block';
+            }
+        });
+
+        // Запазване на данни в localStorage
+        function saveData() {
+            localStorage.setItem('codelearn_users', JSON.stringify(users));
+            localStorage.setItem('codelearn_courses', JSON.stringify(courses));
+            if (currentUser) {
+                localStorage.setItem('codelearn_currentUser', JSON.stringify(currentUser));
+            } else {
+                localStorage.removeItem('codelearn_currentUser');
+            }
+        }
+
+        // Настройка на модалните прозорци
+        function setupModalEvents() {
+            // Вход
+            document.getElementById('loginBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('loginModal').style.display = 'flex';
+            });
+            
+            document.getElementById('closeLoginModal').addEventListener('click', function() {
+                document.getElementById('loginModal').style.display = 'none';
+            });
+            
+            // Регистрация
+            document.getElementById('registerBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('registerModal').style.display = 'flex';
+            });
+            
+            document.getElementById('closeRegisterModal').addEventListener('click', function() {
+                document.getElementById('registerModal').style.display = 'none';
+            });
+            
+            // Преминаване между форми за вход и регистрация
+            document.getElementById('showRegisterForm').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('loginModal').style.display = 'none';
+                document.getElementById('registerModal').style.display = 'flex';
+            });
+            
+            document.getElementById('showLoginForm').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('registerModal').style.display = 'none';
+                document.getElementById('loginModal').style.display = 'flex';
+            });
+            
+            // Видео модален прозорец
+            document.getElementById('closeVideoModal').addEventListener('click', function() {
+                document.getElementById('videoModal').style.display = 'none';
+                document.getElementById('videoPlayer').src = '';
+                document.getElementById('lessonTest').style.display = 'none';
+            });
+            
+            // Скала с уроци
+            document.getElementById('closeLessonsModal').addEventListener('click', function() {
+                document.getElementById('lessonsModal').style.display = 'none';
+            });
+            
+            // Добавяне на потребител
+            document.getElementById('closeAddUserModal').addEventListener('click', function() {
+                document.getElementById('addUserModal').style.display = 'none';
+            });
+            
+            // Редактиране на потребител
+            document.getElementById('closeEditUserModal').addEventListener('click', function() {
+                document.getElementById('editUserModal').style.display = 'none';
+            });
+            
+            // Затваряне на модални прозорци при клик извън тях
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    e.target.style.display = 'none';
+                    if (e.target.id === 'videoModal') {
+                        document.getElementById('videoPlayer').src = '';
+                        document.getElementById('lessonTest').style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // Настройка на събития за курсове
+        function setupCourseEvents() {
+            const courseCards = document.querySelectorAll('.course-card');
+            courseCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    if (!currentUser) {
+                        document.getElementById('loginModal').style.display = 'flex';
+                        return;
+                    }
+                    
+                    const courseId = this.getAttribute('data-course');
+                    const course = courses.find(c => c.id === courseId);
+                    
+                    if (course) {
+                        document.getElementById('courseTitle').textContent = `Уроци за: ${course.title}`;
+                        displayLessons(course);
+                        document.getElementById('lessonsModal').style.display = 'flex';
+                    }
+                });
+            });
+        }
+
+        // Показване на уроците за даден курс
+        function displayLessons(course) {
+            const lessonsList = document.getElementById('lessonsList');
+            lessonsList.innerHTML = '';
+            
+            course.lessonsList.forEach(lesson => {
+                const lessonItem = document.createElement('div');
+                lessonItem.className = 'lesson-item';
+                lessonItem.innerHTML = `
+                    <div class="lesson-title">${lesson.title}</div>
+                `;
+                
+                lessonItem.addEventListener('click', function() {
+                    document.getElementById('videoTitle').textContent = lesson.videoTitle;
+                    document.getElementById('videoPlayer').src = lesson.videoUrl;
+                    document.getElementById('videoDescription').textContent = lesson.videoDescription;
+                    
+                    // Показване на теста
+                    displayTest(lesson.test);
+                    
+                    document.getElementById('lessonsModal').style.display = 'none';
+                    document.getElementById('videoModal').style.display = 'flex';
+                });
+                
+                lessonsList.appendChild(lessonItem);
+            });
+        }
+
+        // Показване на теста
+        function displayTest(testQuestions) {
+            const testContainer = document.getElementById('testQuestions');
+            testContainer.innerHTML = '';
+            
+            if (testQuestions && testQuestions.length > 0) {
+                testQuestions.forEach((question, index) => {
+                    const questionElement = document.createElement('div');
+                    questionElement.className = 'question';
+                    questionElement.innerHTML = `
+                        <div class="question-text">${index + 1}. ${question.question}</div>
+                        <div class="options">
+                            ${question.options.map((option, optionIndex) => `
+                                <div class="option">
+                                    <input type="radio" id="q${index}_o${optionIndex}" name="q${index}" value="${optionIndex}">
+                                    <label for="q${index}_o${optionIndex}">${option}</label>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    testContainer.appendChild(questionElement);
+                });
+                
+                document.getElementById('lessonTest').style.display = 'block';
+            } else {
+                document.getElementById('lessonTest').style.display = 'none';
+            }
+        }
+
+        // Настройка на форми
+        function setupFormEvents() {
+            // Форма за вход
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('loginUsername').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                const user = users.find(u => u.username === username && u.password === password);
+                
+                if (user) {
+                    currentUser = user;
+                    saveData();
+                    updateUI();
+                    document.getElementById('loginModal').style.display = 'none';
+                    document.getElementById('loginForm').reset();
+                    document.getElementById('loginMessage').style.display = 'none';
+                    alert(`Добре дошли, ${user.username}!`);
+                } else {
+                    alert('Грешно потребителско име или парола!');
+                }
+            });
+            
+            // Форма за регистрация
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('registerUsername').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+                const role = document.getElementById('registerRole').value;
+                
+                // Проверка дали потребителят вече съществува
+                if (users.find(u => u.username === username)) {
+                    alert('Потребителското име вече съществува!');
+                    return;
+                }
+                
+                // Проверка дали имейлът вече съществува
+                if (users.find(u => u.email === email)) {
+                    alert('Имейл адресът вече се използва!');
+                    return;
+                }
+                
+                // Добавяне на нов потребител
+                const newUser = { 
+                    username: username, 
+                    email: email, 
+                    password: password, 
+                    role: role 
+                };
+                users.push(newUser);
+                saveData();
+                
+                alert('Регистрацията е успешна! Можете да влезете в системата.');
+                document.getElementById('registerModal').style.display = 'none';
+                document.getElementById('registerForm').reset();
+                
+                // Показване на форма за вход
+                document.getElementById('loginModal').style.display = 'flex';
+            });
+            
+            // Форма за добавяне на потребител (администраторска)
+            document.getElementById('addUserForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('newUsername').value;
+                const email = document.getElementById('newEmail').value;
+                const password = document.getElementById('newPassword').value;
+                const role = document.getElementById('newRole').value;
+                
+                // Проверка дали потребителят вече съществува
+                if (users.find(u => u.username === username)) {
+                    alert('Потребителското име вече съществува!');
+                    return;
+                }
+                
+                // Проверка дали имейлът вече съществува
+                if (users.find(u => u.email === email)) {
+                    alert('Имейл адресът вече се използва!');
+                    return;
+                }
+                
+                // Добавяне на нов потребител
+                const newUser = { username, email, password, role };
+                users.push(newUser);
+                saveData();
+                
+                alert('Потребителят е добавен успешно!');
+                document.getElementById('addUserModal').style.display = 'none';
+                document.getElementById('addUserForm').reset();
+                
+                // Обновяване на списъка с потребители
+                displayUsers();
+            });
+            
+            // Форма за редактиране на потребител
+            document.getElementById('editUserForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('editUsername').value;
+                const email = document.getElementById('editEmail').value;
+                const password = document.getElementById('editPassword').value;
+                const role = document.getElementById('editRole').value;
+                
+                // Намиране на потребителя
+                const userIndex = users.findIndex(u => u.username === username);
+                if (userIndex !== -1) {
+                    // Обновяване на данните
+                    users[userIndex].email = email;
+                    users[userIndex].role = role;
+                    
+                    // Обновяване на паролата, само ако е въведена нова
+                    if (password) {
+                        users[userIndex].password = password;
+                    }
+                    
+                    saveData();
+                    
+                    alert('Потребителят е обновен успешно!');
+                    document.getElementById('editUserModal').style.display = 'none';
+                    document.getElementById('editUserForm').reset();
+                    
+                    // Обновяване на списъка с потребители
+                    displayUsers();
+                }
+            });
+            
+            // Предаване на теста
+            document.getElementById('submitTest').addEventListener('click', function() {
+                const testQuestions = document.querySelectorAll('.question');
+                let correctAnswers = 0;
+                let totalQuestions = testQuestions.length;
+                
+                testQuestions.forEach((question, index) => {
+                    const selectedOption = question.querySelector('input[type="radio"]:checked');
+                    if (selectedOption) {
+                        const selectedValue = parseInt(selectedOption.value);
+                        // В реална ситуация тук ще проверяваме спрямо правилния отговор от данните
+                        // За целите на демонстрацията, ще приемем, че всички първи отговори са верни
+                        if (selectedValue === 0) {
+                            correctAnswers++;
+                        }
+                    }
+                });
+                
+                const score = Math.round((correctAnswers / totalQuestions) * 100);
+                
+                // Показване на резултата
+                document.getElementById('testQuestions').innerHTML = `
+                    <div class="test-result">
+                        <div class="result-score">${score}%</div>
+                        <div class="result-message">Вие отговорихте правилно на ${correctAnswers} от ${totalQuestions} въпроса.</div>
+                        <button class="btn btn-primary" id="closeTest">Затвори</button>
+                    </div>
+                `;
+                
+                document.getElementById('submitTest').style.display = 'none';
+                
+                document.getElementById('closeTest').addEventListener('click', function() {
+                    document.getElementById('videoModal').style.display = 'none';
+                    document.getElementById('lessonTest').style.display = 'none';
+                });
+            });
+        }
+
+        // Настройка на администраторския панел
+        function setupAdminEvents() {
+            // Бутон за администраторски панел
+            document.getElementById('adminBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                const adminSection = document.getElementById('adminSection');
+                const adminPanel = document.getElementById('adminPanel');
+                
+                if (adminSection.style.display === 'block') {
+                    adminSection.style.display = 'none';
+                } else {
+                    adminSection.style.display = 'block';
+                    displayUsers();
+                }
+            });
+            
+            // Бутон за изход
+            document.getElementById('logoutBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                currentUser = null;
+                saveData();
+                updateUI();
+                document.getElementById('loginMessage').style.display = 'block';
+                alert('Излязохте успешно от системата!');
+            });
+            
+            // Бутон за добавяне на потребител
+            document.getElementById('addUserBtn').addEventListener('click', function() {
+                document.getElementById('addUserModal').style.display = 'flex';
+            });
+            
+            // Бутон за изчистване на данни
+            document.getElementById('clearDataBtn').addEventListener('click', function() {
+                if (confirm('Сигурни ли сте, че искате да изчистите всички данни? Това действие не може да бъде отменено!')) {
+                    localStorage.clear();
+                    users = [];
+                    // Възстановяване на главния администраторски акаунт
+                    users.push({
+                        username: 'admin',
+                        email: 'admin@codelearn.bg',
+                        password: 'admin123',
+                        role: 'admin'
+                    });
+                    saveData();
+                    displayUsers();
+                    alert('Всички данни са изчистени! Главният администраторски акаунт е възстановен.');
+                }
+            });
+        }
+
+        // Показване на потребителите в администраторския панел
+        function displayUsers() {
+            const usersList = document.getElementById('usersList');
+            usersList.innerHTML = '';
+            
+            if (users.length === 0) {
+                usersList.innerHTML = '<p>Няма регистрирани потребители.</p>';
+                return;
+            }
+            
+            users.forEach(user => {
+                const userItem = document.createElement('div');
+                userItem.className = 'user-item';
+                userItem.innerHTML = `
+                    <div class="user-info">
+                        <strong>${user.username}</strong> (${user.email})
+                        <br><small>Роля: ${user.role === 'admin' ? 'Администратор' : 'Потребител'}</small>
+                    </div>
+                    <div class="user-actions">
+                        <button class="btn btn-primary btn-sm edit-user" data-username="${user.username}">Редактирай</button>
+                        <button class="btn btn-danger btn-sm delete-user" data-username="${user.username}">Изтрий</button>
+                    </div>
+                `;
+                usersList.appendChild(userItem);
+            });
+            
+            // Добавяне на събития за изтриване на потребители
+            document.querySelectorAll('.delete-user').forEach(button => {
+                button.addEventListener('click', function() {
+                    const username = this.getAttribute('data-username');
+                    
+                    // Не позволяваме изтриване на главния администраторски акаунт
+                    if (username === 'admin') {
+                        alert('Не можете да изтриете главния администраторски акаунт!');
+                        return;
+                    }
+                    
+                    // Не позволяваме изтриване на текущия потребител
+                    if (username === currentUser.username) {
+                        alert('Не можете да изтриете собствения си профил!');
+                        return;
+                    }
+                    
+                    if (confirm(`Сигурни ли сте, че искате да изтриете потребителя ${username}?`)) {
+                        users = users.filter(u => u.username !== username);
+                        saveData();
+                        displayUsers();
+                        alert(`Потребителят ${username} е изтрит успешно!`);
+                    }
+                });
+            });
+            
+            // Добавяне на събития за редактиране на потребители
+            document.querySelectorAll('.edit-user').forEach(button => {
+                button.addEventListener('click', function() {
+                    const username = this.getAttribute('data-username');
+                    const user = users.find(u => u.username === username);
+                    
+                    if (user) {
+                        document.getElementById('editUsername').value = user.username;
+                        document.getElementById('editEmail').value = user.email;
+                        document.getElementById('editRole').value = user.role;
+                        document.getElementById('editPassword').value = '';
+                        
+                        document.getElementById('editUserModal').style.display = 'flex';
+                    }
+                });
+            });
+        }
+
+        // Обновяване на потребителския интерфейс
+        function updateUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const registerBtn = document.getElementById('registerBtn');
+            const adminBtn = document.getElementById('adminBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const adminSection = document.getElementById('adminSection');
+            
+            if (currentUser) {
+                loginBtn.style.display = 'none';
+                registerBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-block';
+                
+                if (currentUser.role === 'admin') {
+                    adminBtn.style.display = 'inline-block';
+                } else {
+                    adminBtn.style.display = 'none';
+                    adminSection.style.display = 'none';
+                }
+            } else {
+                loginBtn.style.display = 'inline-block';
+                registerBtn.style.display = 'inline-block';
+                adminBtn.style.display = 'none';
+                logoutBtn.style.display = 'none';
+                adminSection.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
